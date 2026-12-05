@@ -1,0 +1,31 @@
+name: Build Termtastic Alpine ARM64
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4
+
+      - name: Installa dipendenze di sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools pkg-config libdbus-1-dev libudev-dev
+
+      - name: Installa Rust per Alpine ARM64 (musl)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-linux-musl
+
+      - name: Compila Termtastic
+        run: cargo build --release --target aarch64-unknown-linux-musl
+
+      - name: Prepara pacchetto da scaricare
+        uses: actions/upload-artifact@v4
+        with:
+          name: termtastic-alpine-arm64
+          path: target/aarch64-unknown-linux-musl/release/termtastic
