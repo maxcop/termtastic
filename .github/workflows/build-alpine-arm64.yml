@@ -29,3 +29,8 @@ jobs:
         with:
           name: termtastic-alpine-arm64
           path: target/aarch64-unknown-linux-musl/release/termtastic
+
+      - name: Compila Termtastic
+        env:
+          CFLAGS_aarch64_unknown_linux_musl: "-mno-outline-atomics"
+        run: cargo build --release --target aarch64-unknown-linux-musl
